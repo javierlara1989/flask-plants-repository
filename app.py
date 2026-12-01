@@ -1,3 +1,5 @@
+import os
+
 from flask import Flask
 from src.infrastructure.database.database import init_database
 from src.infrastructure.repositories.sqlalchemy_plant_repository import SQLAlchemyPlantRepository
@@ -31,4 +33,5 @@ def create_app():
 app = create_app()
 
 if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    # Werkzeug's debugger allows remote code execution: keep it off unless explicitly enabled.
+    app.run(debug=os.environ.get('FLASK_DEBUG') == '1', host='0.0.0.0', port=5000)
